@@ -1,0 +1,10 @@
+<tareas>
+    <tarea id="1">
+        <descripcion>Revisar correos</descripcion>
+        <prioridad>alta</prioridad>
+    </tarea>
+    <tarea id="2">
+        <descripcion>Reunión de equipos</descripcion>
+        <prioridad>media</prioridad>
+    </tarea>
+</tareas>

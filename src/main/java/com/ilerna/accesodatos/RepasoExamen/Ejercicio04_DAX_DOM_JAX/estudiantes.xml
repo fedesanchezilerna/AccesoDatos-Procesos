@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<estudiantes>
+    <estudiante id="1">
+        <nombre>Ana</nombre>
+        <edad>22</edad>
+        <carrera>Ingeniería</carrera>
+    </estudiante>
+    <estudiante id="2">
+        <nombre>Luis</nombre>
+        <edad>24</edad>
+        <carrera>Matemáticas</carrera>
+    </estudiante>
+    <estudiante id="3">
+        <nombre>Clara</nombre>
+        <edad>23</edad>
+        <carrera>Ingeniería</carrera>
+    </estudiante>
+</estudiantes>
