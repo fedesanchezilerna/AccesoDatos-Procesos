@@ -26,4 +26,84 @@ package com.ilerna.accesodatos.RepasoExamen.Ejercicio06_JSON;
  */
 
 public class Coche {
+    private String marca;
+    private String modelo;
+    private String color;
+    private int year;
+
+    // Constructor por defecto (requerido por Jackson y Gson)
+    public Coche() {
+    }
+
+    // Constructor con parámetros
+    public Coche(String marca, String modelo, String color, int year) {
+        this.marca = marca;
+        this.modelo = modelo;
+        this.color = color;
+        this.year = year;
+    }
+
+    // Getters y Setters
+    public String getMarca() {
+        return marca;
+    }
+
+    public void setMarca(String marca) {
+        this.marca = marca;
+    }
+
+    public String getModelo() {
+        return modelo;
+    }
+
+    public void setModelo(String modelo) {
+        this.modelo = modelo;
+    }
+
+    public String getColor() {
+        return color;
+    }
+
+    public void setColor(String color) {
+        this.color = color;
+    }
+
+    public int getYear() {
+        return year;
+    }
+
+    public void setYear(int year) {
+        this.year = year;
+    }
+
+    @Override
+    public String toString() {
+        return "Coche{" +
+               "marca='" + marca + '\'' +
+               ", modelo='" + modelo + '\'' +
+               ", color='" + color + '\'' +
+               ", year=" + year +
+               '}';
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        
+        Coche coche = (Coche) obj;
+        return year == coche.year &&
+               marca.equals(coche.marca) &&
+               modelo.equals(coche.modelo) &&
+               color.equals(coche.color);
+    }
+
+    @Override
+    public int hashCode() {
+        int result = marca.hashCode();
+        result = 31 * result + modelo.hashCode();
+        result = 31 * result + color.hashCode();
+        result = 31 * result + year;
+        return result;
+    }
 }

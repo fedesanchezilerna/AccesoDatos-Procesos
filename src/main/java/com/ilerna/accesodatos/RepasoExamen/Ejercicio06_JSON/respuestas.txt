@@ -1,0 +1,81 @@
+RESPUESTAS A LAS PREGUNTAS SOBRE JACKSON vs GSON
+==================================================
+
+1. ¿Cuál te pareció más fácil de usar, Jackson o Gson? ¿Por qué?
+
+   Gson es más fácil de usar para casos simples porque:
+   - Tiene una API más directa y menos verbosa
+   - Requiere menos configuración inicial
+   - El código es más conciso y legible
+   - Maneja automáticamente muchos casos comunes sin configuración adicional
+
+   Jackson es más potente pero requiere más conocimiento:
+   - Tiene más opciones de configuración
+   - Requiere TypeReference o TypeFactory para colecciones genéricas
+   - Más verboso pero más flexible para casos complejos
+
+2. ¿Cómo cambia el JSON generado con ambas librerías?
+
+   Ambas librerías generan JSON muy similar para casos básicos:
+   - Mismo formato de propiedades
+   - Mismos nombres de campos (basados en getters/setters)
+   - Ambas respetan el orden de los campos
+   
+   Diferencias menores:
+   - Jackson puede tener ligeras diferencias en el espaciado/formato
+   - Gson con setPrettyPrinting() genera JSON más consistente
+   - Jackson tiene más opciones de formato personalizable
+
+3. ¿Qué pasa si no tienes el constructor sin parámetros en la clase Coche?
+
+   JACKSON:
+   - Fallará con JsonMappingException
+   - Requiere constructor por defecto para deserialización
+   - Se puede solucionar con @JsonCreator y @JsonProperty en constructores con parámetros
+
+   GSON:
+   - También fallará con JsonSyntaxException
+   - Requiere constructor por defecto para deserialización
+   - Se puede solucionar con @SerializedName y constructores personalizados
+
+   SOLUCIÓN: Siempre incluir constructor por defecto para ambas librerías.
+
+4. ¿Cómo se podría personalizar el nombre de las propiedades JSON en ambas librerías?
+
+   JACKSON:
+   - @JsonProperty("nombre_personalizado") en campos o getters/setters
+   - @JsonNaming para estrategias de nomenclatura
+   - Configuración global con PropertyNamingStrategy
+
+   GSON:
+   - @SerializedName("nombre_personalizado") en campos
+   - FieldNamingPolicy para estrategias globales
+   - GsonBuilder.setFieldNamingPolicy()
+
+   EJEMPLO:
+   @JsonProperty("marca_vehiculo") // Jackson
+   @SerializedName("marca_vehiculo") // Gson
+   private String marca;
+
+5. ¿Qué ocurre si el JSON contiene campos adicionales no definidos en la clase Coche?
+
+   JACKSON:
+   - Por defecto: ignora campos desconocidos (comportamiento seguro)
+   - Se puede configurar para fallar con FAIL_ON_UNKNOWN_PROPERTIES
+   - @JsonIgnoreProperties(ignoreUnknown = true) para ignorar explícitamente
+
+   GSON:
+   - Por defecto: ignora campos desconocidos (comportamiento seguro)
+   - Se puede configurar para fallar con setLenient(false)
+   - Más permisivo por defecto que Jackson
+
+   COMPORTAMIENTO RECOMENDADO:
+   - Ignorar campos desconocidos es generalmente la mejor práctica
+   - Permite evolución de APIs sin romper compatibilidad
+   - Ambas librerías manejan esto bien por defecto
+
+CONCLUSIONES:
+- Gson es más simple para casos básicos
+- Jackson es más potente para casos complejos
+- Ambas son excelentes opciones para serialización JSON en Java
+- La elección depende de la complejidad del proyecto y preferencias del equipo
