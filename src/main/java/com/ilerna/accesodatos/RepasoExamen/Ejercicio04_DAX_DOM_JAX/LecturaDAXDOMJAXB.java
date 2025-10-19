@@ -33,8 +33,9 @@ public class LecturaDAXDOMJAXB {
             System.err.println("Error: El archivo " + ARCHIVO_XML + " no existe.");
             return;
         }
+        System.out.println("\n=== EJERCICIO 04: Lectura DAX DOM JAXB ===");
         System.out.println("Procesando archivo: " + archivo.getAbsolutePath());
-        
+
         System.out.println("\n=== PROCESAMIENTO CON SAX ===");
         procesarConSAX(ARCHIVO_XML);
         
@@ -47,7 +48,7 @@ public class LecturaDAXDOMJAXB {
     
     /**
      * Procesamiento con SAX - Lectura secuencial
-     * SAX procesa el XML de forma secuencial, evento por evento, sin cargar todo en memoria.
+     * SAX procesa el XML de forma secuencial, evento por evento, sin cargar to do en memoria.
      * Ideal para archivos grandes o cuando solo necesitas información específica.
      */
     public static void procesarConSAX(String archivo) {
